@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      background:#e0f2fe;
+    }
+
+    .container{
+      display:flex;
+      min-height:100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      width:240px;
+      background:#1e3a8a;
+      color:#fff;
+      padding:20px;
+    }
+
+    .sidebar h2{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .sidebar button{
+      width:100%;
+      padding:12px;
+      margin-bottom:12px;
+      border:none;
+      border-radius:6px;
+      background:#3b82f6;
+      color:#fff;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .sidebar button:hover{
+      background:#2563eb;
+    }
+
+    /* MAIN */
+    .main{
+      flex:1;
+      padding:30px;
+    }
+
+    h3{
+      margin-bottom:20px;
+      color:#1e3a8a;
+    }
+
+    .card{
+      background:#ffffff;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 6px 20px rgba(0,0,0,.08);
+      margin-bottom:30px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:12px;
+      margin-bottom:15px;
+      border-radius:6px;
+      border:1px solid #ccc;
+      font-size:14px;
+    }
+
+    textarea{
+      resize:none;
+      height:100px;
+    }
+
+    .card button{
+      padding:12px 25px;
+      background:#3b82f6;
+      border:none;
+      border-radius:6px;
+      color:#fff;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .card button:hover{
+      background:#1e40af;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+    }
+
+    table th, table td{
+      border:1px solid #ddd;
+      padding:10px;
+      text-align:left;
+      font-size:14px;
+    }
+
+    table th{
+      background:#dbeafe;
+      color:#1e3a8a;
+    }
+
+    .hidden{
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <button onclick="showSection('project')">Add Project</button>
+    <button onclick="showSection('client')">Add Client</button>
+    <button onclick="showSection('contact')">Contact Details</button>
+    <button onclick="showSection('newsletter')">Newsletter Emails</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ADD PROJECT -->
+    <div id="project" class="card">
+      <h3>Add Project</h3>
+      <input type="text" placeholder="Project Name">
+      <input type="file">
+      <textarea placeholder="Project Description"></textarea>
+      <button>Add Project</button>
+    </div>
+
+    <!-- ADD CLIENT -->
+    <div id="client" class="card hidden">
+      <h3>Add Client</h3>
+      <input type="text" placeholder="Client Name">
+      <input type="text" placeholder="Designation">
+      <input type="file">
+      <textarea placeholder="Client Description"></textarea>
+      <button>Add Client</button>
+    </div>
+
+    <!-- CONTACT DATA -->
+    <div id="contact" class="card hidden">
+      <h3>Contact Form Details</h3>
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>City</th>
+        </tr>
+        <tr>
+          <td>Demo User</td>
+          <td>demo@gmail.com</td>
+          <td>9999999999</td>
+          <td>Indore</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div id="newsletter" class="card hidden">
+      <h3>Subscribed Emails</h3>
+      <table>
+        <tr>
+          <th>Email</th>
+        </tr>
+        <tr>
+          <td>test@gmail.com</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function showSection(id){
+    document.getElementById("project").classList.add("hidden");
+    document.getElementById("client").classList.add("hidden");
+    document.getElementById("contact").classList.add("hidden");
+    document.getElementById("newsletter").classList.add("hidden");
+
+    document.getElementById(id).classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
